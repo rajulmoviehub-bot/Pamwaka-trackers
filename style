@@ -1,0 +1,14 @@
+.service{overflow:hidden;padding:0 0 22px}
+.service img{
+  width:100%;
+  height:190px;
+  object-fit:cover;
+  display:block;
+}
+.service h3,.service p{margin-left:20px;margin-right:20px}
+.service .ico{margin:15px 20px 0}
+.hero{
+  background:
+  linear-gradient(115deg,#061a2ae8,#073b5ce8),
+  url('images/fleet-tracking.jpg') center/cover;
+}

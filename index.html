@@ -4,74 +4,116 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Pamwaka Trackers - GPS tracker installation and vehicle security services across Kenya.">
 <title>Pamwaka Trackers | Vehicle Security & GPS Installation</title>
-<meta name="description" content="GPS tracker installation, vehicle security accessories and installation services across Kenya.">
+
 <style>
-:root{--navy:#071b35;--blue:#103c68;--cyan:#00c6e8;--gold:#f5bd45;--light:#f3f7fb;--text:#17283c}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:Arial,Helvetica,sans-serif;color:var(--text);line-height:1.6}
-a{text-decoration:none;color:inherit}
-header{background:var(--navy);color:white;padding:16px 5%;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
-.logo{font-size:23px;font-weight:800}
-.logo span{color:var(--cyan)}
-nav{display:flex;gap:18px;flex-wrap:wrap}
-nav a{font-size:14px;color:white}
-nav a:hover{color:var(--gold)}
-.hero{background:linear-gradient(120deg,rgba(5,20,40,.96),rgba(11,57,98,.88)),url('1.jpg') center/cover;color:white;padding:90px 7%;min-height:440px;display:flex;align-items:center}
-.hero-inner{max-width:700px}
-.eyebrow{color:var(--gold);font-weight:bold;text-transform:uppercase;letter-spacing:2px;font-size:13px}
-h1{font-size:clamp(34px,6vw,58px);line-height:1.1;margin:15px 0}
-.hero p{font-size:17px;max-width:620px;color:#e4edf7}
-.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
-.btn{display:inline-block;padding:13px 22px;border-radius:7px;font-weight:bold;background:var(--cyan);color:#06233d}
-.btn.gold{background:var(--gold);color:#241900}
-.btn.outline{background:transparent;border:1px solid white;color:white}
-.wrap{padding:65px 6%;max-width:1250px;margin:auto}
-.section-head{text-align:center;margin-bottom:32px}
-.section-head h2{font-size:32px;color:var(--navy)}
-.section-head p{color:#63748a}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
-.service{background:white;border-radius:12px;overflow:hidden;box-shadow:0 5px 22px #102b4815;border:1px solid #e7edf3;padding-bottom:20px}
-.service img{width:100%;height:190px;object-fit:cover;display:block;background:#e7edf3}
-.service .ico{font-size:25px;padding:14px 18px 0}
-.service h3{color:var(--navy);padding:0 18px;font-size:19px}
-.service p{padding:5px 18px;color:#617184;font-size:14px}
-.band{background:var(--navy);color:white;padding:60px 6%}
-.band-inner{max-width:1100px;margin:auto;display:grid;grid-template-columns:1.2fr 1fr;gap:35px;align-items:center}
-.band h2{font-size:30px;margin-bottom:12px}
-.band p{color:#d6e1ed}
-.features{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:20px}
-.feature{background:#ffffff12;padding:14px;border-radius:8px}
-.booking{background:var(--light)}
-.booking-box{max-width:800px;margin:auto;background:white;padding:28px;border-radius:12px;box-shadow:0 5px 25px #102b4812}
-form{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-.field{display:flex;flex-direction:column;gap:6px}
-.field.full{grid-column:1/-1}
-label{font-weight:bold;font-size:14px;color:var(--navy)}
-input,select,textarea{width:100%;padding:13px;border:1px solid #ccd7e2;border-radius:6px;font:inherit;background:white}
-textarea{min-height:100px;resize:vertical}
-button{border:0;cursor:pointer;font:inherit}
-.submit{grid-column:1/-1;background:var(--cyan);padding:15px;border-radius:7px;font-weight:bold;color:var(--navy)}
-.note{font-size:13px;color:#68798b;margin-top:12px}
-.payment{background:#fff8e8;border:1px solid #f1d69c;border-radius:9px;padding:18px;margin-top:20px}
-.payment strong{color:#704c00}
-.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.contact-card{padding:22px;border:1px solid #e4eaf0;border-radius:10px;background:white}
-.contact-card h3{color:var(--navy);margin-bottom:8px}
-footer{background:#041326;color:#d6e1ed;text-align:center;padding:28px 15px;font-size:14px}
-footer strong{color:var(--cyan)}
-@media(max-width:650px){
-header{justify-content:center;text-align:center}
-nav{justify-content:center}
-.hero{padding:65px 6%}
-.band-inner{grid-template-columns:1fr}
-form{grid-template-columns:1fr}
-.field.full,.submit{grid-column:auto}
-.features{grid-template-columns:1fr}
+:root {
+  --navy:#071b35;
+  --blue:#103c68;
+  --cyan:#00c6e8;
+  --gold:#f5bd45;
+  --light:#f3f7fb;
+  --text:#17283c;
+}
+* {box-sizing:border-box;margin:0;padding:0}
+html {scroll-behavior:smooth}
+body {font-family:Arial,Helvetica,sans-serif;color:var(--text);line-height:1.6}
+a {text-decoration:none;color:inherit}
+header {
+  background:var(--navy);color:white;padding:16px 5%;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:15px;flex-wrap:wrap
+}
+.logo {font-size:23px;font-weight:800}
+.logo span {color:var(--cyan)}
+nav {display:flex;gap:18px;flex-wrap:wrap}
+nav a {font-size:14px}
+nav a:hover {color:var(--gold)}
+.hero {
+  background:linear-gradient(120deg,rgba(5,20,40,.96),rgba(11,57,98,.88)),url('1.jpg') center/cover;
+  color:white;padding:90px 7%;min-height:440px;display:flex;align-items:center
+}
+.hero-inner {max-width:700px}
+.eyebrow {color:var(--gold);font-weight:bold;text-transform:uppercase;letter-spacing:2px;font-size:13px}
+h1 {font-size:clamp(34px,6vw,58px);line-height:1.1;margin:15px 0}
+.hero p {font-size:17px;max-width:620px;color:#e4edf7}
+.actions {display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+.btn {display:inline-block;padding:13px 22px;border-radius:7px;font-weight:bold;background:var(--cyan);color:#06233d}
+.btn.gold {background:var(--gold);color:#241900}
+.btn.outline {background:transparent;border:1px solid white;color:white}
+.wrap {padding:65px 6%;max-width:1250px;margin:auto}
+.section-head {text-align:center;margin-bottom:32px}
+.section-head h2 {font-size:32px;color:var(--navy)}
+.section-head p {color:#63748a}
+.grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.service {background:white;border-radius:12px;overflow:hidden;box-shadow:0 5px 22px #102b4815;border:1px solid #e7edf3;padding-bottom:20px}
+.service img {width:100%;height:190px;object-fit:cover;display:block;background:#e7edf3}
+.service .ico {font-size:25px;padding:14px 18px 0}
+.service h3 {color:var(--navy);padding:0 18px;font-size:19px}
+.service p {padding:5px 18px;color:#617184;font-size:14px}
+.band {background:var(--navy);color:white;padding:60px 6%}
+.band-inner {max-width:1100px;margin:auto;display:grid;grid-template-columns:1.2fr 1fr;gap:35px;align-items:center}
+.band h2 {font-size:30px;margin-bottom:12px}
+.band p {color:#d6e1ed}
+.features {display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:20px}
+.feature {background:#ffffff12;padding:14px;border-radius:8px}
+.booking {background:var(--light)}
+.booking-box {max-width:850px;margin:auto;background:white;padding:28px;border-radius:12px;box-shadow:0 5px 25px #102b4812}
+form {display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.field {display:flex;flex-direction:column;gap:6px}
+.field.full {grid-column:1/-1}
+label {font-weight:bold;font-size:14px;color:var(--navy)}
+input,select,textarea {
+  width:100%;padding:13px;border:1px solid #ccd7e2;
+  border-radius:6px;font:inherit;background:white
+}
+textarea {min-height:100px;resize:vertical}
+button {border:0;cursor:pointer;font:inherit}
+.submit {
+  grid-column:1/-1;background:var(--cyan);padding:15px;
+  border-radius:7px;font-weight:bold;color:var(--navy)
+}
+.submit:disabled {opacity:.6;cursor:not-allowed}
+.note {font-size:13px;color:#68798b;margin-top:12px}
+.payment {
+  background:#fff8e8;border:1px solid #f1d69c;
+  border-radius:9px;padding:22px;margin-top:25px
+}
+.payment h3 {color:#704c00;margin-bottom:8px}
+.payment strong {color:#704c00}
+.payment-form {display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:15px}
+.payment-form .full {grid-column:1/-1}
+.pay-button {
+  background:var(--navy);color:white;padding:15px;
+  border-radius:7px;font-weight:bold;width:100%
+}
+.pay-button:disabled {opacity:.6;cursor:not-allowed}
+.payment-status {
+  display:none;margin-top:15px;padding:13px;
+  border-radius:7px;background:#eef5fa;color:var(--navy);
+  overflow-wrap:anywhere
+}
+.payment-status.success {display:block;background:#e6f7ed;color:#14532d}
+.payment-status.error {display:block;background:#fff0f0;color:#991b1b}
+.payment-status.pending {display:block;background:#fff8e8;color:#704c00}
+.contact-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.contact-card {padding:22px;border:1px solid #e4eaf0;border-radius:10px;background:white}
+.contact-card h3 {color:var(--navy);margin-bottom:8px}
+footer {background:#041326;color:#d6e1ed;text-align:center;padding:28px 15px;font-size:14px}
+footer strong {color:var(--cyan)}
+@media(max-width:650px) {
+  header {justify-content:center;text-align:center}
+  nav {justify-content:center}
+  .hero {padding:65px 6%}
+  .band-inner {grid-template-columns:1fr}
+  form,.payment-form {grid-template-columns:1fr}
+  .field.full,.submit,.payment-form .full {grid-column:auto}
+  .features {grid-template-columns:1fr}
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -80,11 +122,13 @@ form{grid-template-columns:1fr}
 <a href="#services">Services</a>
 <a href="#about">About</a>
 <a href="#booking">Book Now</a>
+<a href="#payment">Pay Online</a>
 <a href="#contact">Contact</a>
 </nav>
 </header>
 
 <main>
+
 <section class="hero">
 <div class="hero-inner">
 <div class="eyebrow">Vehicle Security & GPS Installation Across Kenya</div>
@@ -102,6 +146,7 @@ form{grid-template-columns:1fr}
 <h2>Our Services</h2>
 <p>Choose the vehicle security and installation service you need.</p>
 </div>
+
 <div class="grid">
 
 <article class="service">
@@ -183,6 +228,7 @@ form{grid-template-columns:1fr}
 
 <div class="booking-box">
 <form id="bookingForm">
+
 <div class="field">
 <label for="name">Full Name *</label>
 <input id="name" name="name" type="text" required placeholder="Enter your name">
@@ -248,11 +294,40 @@ form{grid-template-columns:1fr}
 
 <p class="note">Your appointment is only confirmed after our team contacts you. Please wait for confirmation before travelling.</p>
 
-<div class="payment">
-<strong>M-Pesa Payment Information</strong>
-<p>Till Number: <strong>3535778</strong></p>
-<p>Please confirm the service price and payment instructions with Pamwaka Trackers before making payment. Keep your M-Pesa confirmation message.</p>
+<div class="payment" id="payment">
+<h3>Pay for Your Service with M-Pesa</h3>
+<p><strong>PayHero secure STK Push</strong></p>
+<p>Registered Till Number: <strong>3535778</strong></p>
+<p>Confirm the agreed service price with Pamwaka Trackers before paying. Enter the exact agreed amount below.</p>
+
+<form id="paymentForm" class="payment-form">
+
+<div class="field full">
+<label for="customerName">Customer Name *</label>
+<input id="customerName" name="customerName" type="text" required placeholder="Your full name">
 </div>
+
+<div class="field">
+<label for="payPhone">M-Pesa Phone Number *</label>
+<input id="payPhone" name="phone" type="tel" required placeholder="0712345678">
+</div>
+
+<div class="field">
+<label for="amount">Amount (KSh) *</label>
+<input id="amount" name="amount" type="number" min="1" step="1" required placeholder="Enter agreed amount">
+</div>
+
+<div class="field full">
+<button class="pay-button" id="payButton" type="submit">SEND M-PESA STK PROMPT</button>
+</div>
+
+</form>
+
+<div id="paymentStatus" class="payment-status" role="status" aria-live="polite"></div>
+
+<p class="note">After you tap the button, check your phone for the M-Pesa prompt and enter your PIN. A queued request is not a completed payment. Do not pay twice if you are unsure; contact us to check first.</p>
+</div>
+
 </div>
 </section>
 
@@ -261,6 +336,7 @@ form{grid-template-columns:1fr}
 <h2>Contact Pamwaka Trackers</h2>
 <p>Contact us for bookings, service enquiries and support.</p>
 </div>
+
 <div class="contact-grid">
 
 <div class="contact-card">
@@ -270,8 +346,8 @@ form{grid-template-columns:1fr}
 
 <div class="contact-card">
 <h3>💬 WhatsApp</h3>
-<p>Contact us through WhatsApp to ask questions and request a booking.</p>
-<p><strong>WhatsApp number needs confirmation before this link is activated.</strong></p>
+<p><a href="https://wa.me/254714480604">Chat with Pamwaka Trackers</a></p>
+<p>WhatsApp: +254 714 480 604</p>
 </div>
 
 <div class="contact-card">
@@ -286,41 +362,180 @@ form{grid-template-columns:1fr}
 
 </div>
 </section>
+
 </main>
 
 <footer>
 <p><strong>PAMWAKA TRACKERS</strong></p>
 <p>Vehicle Security & GPS Installation Across Kenya</p>
-<p>Call: 0714 480 604 | Email: rajulmoviehub@gmail.com</p>
+<p>Call: 0714 480 604 | WhatsApp: +254 714 480 604</p>
+<p>Email: rajulmoviehub@gmail.com</p>
 <p>© <span id="year"></span> Pamwaka Trackers. All rights reserved.</p>
 </footer>
 
 <script>
-const dateInput=document.getElementById("date");
-const today=new Date();
-const localToday=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().split("T")[0];
-dateInput.min=localToday;
-document.getElementById("year").textContent=new Date().getFullYear();
+const dateInput = document.getElementById("date");
+const today = new Date();
+const localToday = new Date(
+  today.getTime() - today.getTimezoneOffset() * 60000
+).toISOString().split("T")[0];
 
-document.getElementById("bookingForm").addEventListener("submit",function(event){
-event.preventDefault();
+dateInput.min = localToday;
+document.getElementById("year").textContent = new Date().getFullYear();
 
-const data=new FormData(this);
-const message=
-"Hello Pamwaka Trackers, I would like to request an appointment.%0A%0A"+
-"Name: "+encodeURIComponent(data.get("name"))+"%0A"+
-"Phone: "+encodeURIComponent(data.get("phone"))+"%0A"+
-"Vehicle: "+encodeURIComponent(data.get("vehicle"))+"%0A"+
-"Service: "+encodeURIComponent(data.get("service"))+"%0A"+
-"Preferred date: "+encodeURIComponent(data.get("date"))+"%0A"+
-"Preferred time: "+encodeURIComponent(data.get("time"))+"%0A"+
-"Location: "+encodeURIComponent(data.get("location"))+"%0A"+
-"Additional information: "+encodeURIComponent(data.get("notes")||"None");
+/* BOOKING FORM */
+document.getElementById("bookingForm").addEventListener("submit", function(event) {
+  event.preventDefault();
 
-alert("Your booking request is ready. Please select a WhatsApp contact to send it. The appointment is not confirmed until our team replies.");
-window.location.href="mailto:rajulmoviehub@gmail.com?subject=Pamwaka%20Trackers%20Booking%20Request&body="+message;
+  const data = new FormData(this);
+
+  const message = [
+    "Hello Pamwaka Trackers, I would like to request an appointment.",
+    "",
+    "Name: " + data.get("name"),
+    "Phone: " + data.get("phone"),
+    "Vehicle: " + data.get("vehicle"),
+    "Service: " + data.get("service"),
+    "Preferred date: " + data.get("date"),
+    "Preferred time: " + data.get("time"),
+    "Location: " + data.get("location"),
+    "Additional information: " + (data.get("notes") || "None")
+  ].join("\n");
+
+  window.open(
+    "https://wa.me/254714480604?text=" + encodeURIComponent(message),
+    "_blank"
+  );
+});
+
+/* PAYHERO STK PUSH */
+const paymentForm = document.getElementById("paymentForm");
+const payButton = document.getElementById("payButton");
+const paymentStatus = document.getElementById("paymentStatus");
+
+function showPaymentStatus(message, type) {
+  paymentStatus.textContent = message;
+  paymentStatus.className = "payment-status " + type;
+}
+
+async function checkPayment(reference) {
+  const maxChecks = 24;
+
+  for (let i = 0; i < maxChecks; i++) {
+    await new Promise(resolve => setTimeout(resolve, 5000));
+
+    try {
+      const response = await fetch(
+        "/api/payhero-status?reference=" + encodeURIComponent(reference)
+      );
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        showPaymentStatus(
+          "We could not verify the payment yet. Please contact Pamwaka Trackers with reference: " + reference,
+          "pending"
+        );
+        return;
+      }
+
+      const status = String(result.status || "").toUpperCase();
+
+      if (status === "SUCCESS") {
+        showPaymentStatus(
+          "PAYMENT SUCCESSFUL. PayHero has confirmed your payment. Reference: " + reference,
+          "success"
+        );
+        payButton.disabled = false;
+        payButton.textContent = "SEND ANOTHER PAYMENT";
+        return;
+      }
+
+      if (status === "FAILED") {
+        showPaymentStatus(
+          "Payment was not completed. Please contact us before trying again. Reference: " + reference,
+          "error"
+        );
+        payButton.disabled = false;
+        payButton.textContent = "TRY AGAIN";
+        return;
+      }
+
+      showPaymentStatus(
+        "Payment is still being processed. Please wait. Reference: " + reference,
+        "pending"
+      );
+
+    } catch (error) {
+      showPaymentStatus(
+        "We are still waiting for payment confirmation. Reference: " + reference,
+        "pending"
+      );
+    }
+  }
+
+  showPaymentStatus(
+    "We have not received final confirmation yet. Do not pay again immediately. Contact Pamwaka Trackers and quote reference: " + reference,
+    "pending"
+  );
+
+  payButton.disabled = false;
+  payButton.textContent = "CHECK WITH SUPPORT";
+}
+
+paymentForm.addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const customerName = document.getElementById("customerName").value.trim();
+  const phone = document.getElementById("payPhone").value.trim();
+  const amount = Number(document.getElementById("amount").value);
+
+  if (!customerName || !phone || !Number.isInteger(amount) || amount < 1) {
+    showPaymentStatus("Please enter your name, a valid M-Pesa number and the agreed amount.", "error");
+    return;
+  }
+
+  payButton.disabled = true;
+  payButton.textContent = "SENDING REQUEST...";
+  showPaymentStatus("Connecting securely to PayHero. Please wait.", "pending");
+
+  try {
+    const response = await fetch("/api/payhero-stk", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        customerName: customerName,
+        phone: phone,
+        amount: amount
+      })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success || !result.reference) {
+      throw new Error(result.error || "Could not start the M-Pesa request.");
+    }
+
+    showPaymentStatus(
+      "STK request sent. Check your phone and enter your M-Pesa PIN. Waiting for PayHero confirmation...",
+      "pending"
+    );
+
+    await checkPayment(result.reference);
+
+  } catch (error) {
+    showPaymentStatus(
+      error.message || "Payment request failed. Please contact us.",
+      "error"
+    );
+    payButton.disabled = false;
+    payButton.textContent = "TRY AGAIN";
+  }
 });
 </script>
 
 </body>
-</html>
+  </html>
+  

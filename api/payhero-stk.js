@@ -19,20 +19,32 @@ module.exports = async (req, res) => {
     return res.status(405).json({ error: "Method not allowed" });
   }
 
+  // Keep live payment initiation off until PayHero KYC and channel setup are verified.
+  if (process.env.PAYHERO_ENABLED !== "true") {
+    return res.status(503).json({
+      error: "M-Pesa payments are temporarily unavailable while payment activation is being completed."
+    });
+  }
+
   const authorization = getPayHeroAuthorization();
-  if (!authorization) {
-    return res.status(500).json({ error: "Payment service is not configured." });
+  const channelId = Number(process.env.PAYHERO_CHANNEL_ID);
+
+  if (!authorization || !Number.isInteger(channelId) || channelId < 1) {
+    return res.status(503).json({
+      error: "Payment service configuration is incomplete."
+    });
   }
 
   const { amount, phone, customerName } = req.body || {};
   const value = Number(amount);
+
   if (!Number.isInteger(value) || value < 1) {
     return res.status(400).json({ error: "Enter a valid amount in KSh." });
   }
 
-  let msisdn = String(phone || "").replace(/[\s+()-]/g, "");
+  let msisdn = String(phone || "").replace(/[\\s+()-]/g, "");
   if (msisdn.startsWith("0")) msisdn = "254" + msisdn.slice(1);
-  if (!/^254[17]\d{8}$/.test(msisdn)) {
+  if (!/^254[17]\\d{8}$/.test(msisdn)) {
     return res.status(400).json({ error: "Enter a valid Kenyan M-Pesa number." });
   }
 
@@ -46,7 +58,7 @@ module.exports = async (req, res) => {
       body: JSON.stringify({
         amount: value,
         phone_number: msisdn,
-        channel_id: 16452,
+        channel_id: channelId,
         provider: "m-pesa",
         external_reference: "PAMWAKA-" + Date.now(),
         customer_name: String(customerName || "Pamwaka Customer").slice(0, 80)
@@ -54,7 +66,8 @@ module.exports = async (req, res) => {
     });
 
     const data = await response.json().catch(() => ({}));
-    if (!response.ok) {
+
+    if (!response.ok || data.success === false) {
       return res.status(502).json({
         error: data.message || data.error || "PayHero could not start payment."
       });
@@ -64,7 +77,7 @@ module.exports = async (req, res) => {
       success: true,
       message: "STK request submitted. Check your phone.",
       reference: data.reference || null,
-      status: data.status || "PENDING"
+      status: data.status || "QUEUED"
     });
   } catch (error) {
     return res.status(502).json({ error: "Unable to connect to PayHero." });

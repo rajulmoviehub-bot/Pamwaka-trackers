@@ -1,13 +1,28 @@
+function getPayHeroAuthorization() {
+  const username = process.env.PAYHERO_API_USERNAME;
+  const password = process.env.PAYHERO_API_PASSWORD;
+  const token = process.env.PAYHERO_API_KEY;
+
+  if (username && password) {
+    return "Basic " + Buffer.from(username + ":" + password).toString("base64");
+  }
+
+  if (token) {
+    return token.startsWith("Basic ") ? token : "Basic " + token;
+  }
+
+  return null;
+}
 
 module.exports = async (req, res) => {
   if (req.method !== "GET") {
     return res.status(405).json({ error: "Method not allowed" });
   }
 
-  const token = process.env.PAYHERO_API_KEY;
+  const authorization = getPayHeroAuthorization();
   const reference = String(req.query.reference || "").trim();
 
-  if (!token) {
+  if (!authorization) {
     return res.status(500).json({
       error: "Payment service is not configured."
     });
@@ -18,10 +33,6 @@ module.exports = async (req, res) => {
       error: "Valid payment reference required."
     });
   }
-
-  const authorization = token.startsWith("Basic ")
-    ? token
-    : "Basic " + token;
 
   try {
     const response = await fetch(

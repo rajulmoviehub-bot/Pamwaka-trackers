@@ -1,12 +1,27 @@
+function getPayHeroAuthorization() {
+  const username = process.env.PAYHERO_API_USERNAME;
+  const password = process.env.PAYHERO_API_PASSWORD;
+  const token = process.env.PAYHERO_API_KEY;
+
+  if (username && password) {
+    return "Basic " + Buffer.from(username + ":" + password).toString("base64");
+  }
+
+  if (token) {
+    return token.startsWith("Basic ") ? token : "Basic " + token;
+  }
+
+  return null;
+}
 
 module.exports = async (req, res) => {
   if (req.method !== "POST") {
     return res.status(405).json({ error: "Method not allowed" });
   }
 
-  const token = process.env.PAYHERO_API_KEY;
+  const authorization = getPayHeroAuthorization();
 
-  if (!token) {
+  if (!authorization) {
     return res.status(500).json({
       error: "Payment service is not configured."
     });
@@ -21,21 +36,17 @@ module.exports = async (req, res) => {
     });
   }
 
-  let msisdn = String(phone || "").replace(/[\s+()-]/g, "");
+  let msisdn = String(phone || "").replace(/[\\s+()-]/g, "");
 
   if (msisdn.startsWith("0")) {
     msisdn = "254" + msisdn.slice(1);
   }
 
-  if (!/^254[17]\d{8}$/.test(msisdn)) {
+  if (!/^254[17]\\d{8}$/.test(msisdn)) {
     return res.status(400).json({
       error: "Enter a valid Kenyan M-Pesa number."
     });
   }
-
-  const authorization = token.startsWith("Basic ")
-    ? token
-    : "Basic " + token;
 
   try {
     const response = await fetch(
@@ -81,4 +92,3 @@ module.exports = async (req, res) => {
     });
   }
 };
-                                             

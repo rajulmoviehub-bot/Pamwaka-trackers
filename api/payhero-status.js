@@ -42,6 +42,11 @@ module.exports = async (req, res) => {
       });
     }
 
+    const returnedReference = String(data.reference || "").trim();
+    if (!returnedReference || returnedReference !== reference) {
+      return res.status(502).json({ error: "PayHero returned a different or missing payment reference." });
+    }
+
     const paymentStatus = String(data.status || "").toUpperCase();
     if (!["QUEUED", "SUCCESS", "FAILED"].includes(paymentStatus)) {
       return res.status(502).json({ error: "PayHero returned an unrecognised payment status." });

@@ -36,14 +36,14 @@ module.exports = async (req, res) => {
   const body = req.body || {};
   const amount = Number(body.amount);
   const customerName = String(body.customerName || "").trim().slice(0, 80);
-  let phone = String(body.phone || "").replace(/[\\s+()-]/g, "");
+  let phone = String(body.phone || "").replace(/[\s+()-]/g, "");
 
   if (!Number.isSafeInteger(amount) || amount < 1 || amount > 150000) {
     return res.status(400).json({ error: "Enter a valid amount in KSh (1–150,000)." });
   }
   if (phone.startsWith("0")) phone = "254" + phone.slice(1);
   if (phone.startsWith("+")) phone = phone.slice(1);
-  if (!/^254[17]\\d{8}$/.test(phone)) {
+  if (!/^254[17]\d{8}$/.test(phone)) {
     return res.status(400).json({ error: "Enter a valid Kenyan Safaricom M-Pesa number." });
   }
 

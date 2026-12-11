@@ -451,9 +451,11 @@ async function checkPayment(reference) {
 
       if (!response.ok) {
         showPaymentStatus(
-          "We could not verify the payment yet. Please contact Pamwaka Trackers with reference: " + reference,
+          "Payment confirmation is unavailable right now. Do not submit another payment. Contact Pamwaka Trackers and quote reference: " + reference,
           "pending"
         );
+        payButton.disabled = true;
+        payButton.textContent = "CONTACT SUPPORT";
         return;
       }
 
@@ -497,8 +499,8 @@ async function checkPayment(reference) {
     "pending"
   );
 
-  payButton.disabled = false;
-  payButton.textContent = "CHECK WITH SUPPORT";
+  payButton.disabled = true;
+  payButton.textContent = "CONTACT SUPPORT";
 }
 
 paymentForm.addEventListener("submit", async function(event) {
